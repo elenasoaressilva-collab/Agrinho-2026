@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFuturo | Construindo um Amanhã Sustentável</title>
+    <style>
+        /* --- RESET E CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-medio: #2d6a4f;
+            --verde-claro: #52b788;
+            --bege: #f4f1ea;
+            --texto: #333333;
+        }
+
+        body {
+            background-color: var(--bege);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* --- CABEÇALHO (HEADER) --- */
+        header {
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--verde-claro);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* --- SEÇÃO HERO (CAPA) --- */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.7)), 
+                        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--verde-claro);
+            color: var(--verde-escuro);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO --- */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-escuro);
+            margin-bottom: 3rem;
+        }
+
+        /* --- CARDS (PILARES) --- */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid var(--verde-claro);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--verde-medio);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- SEÇÃO DE AÇÃO (CTA) --- */
+        .cta {
+            background-color: var(--verde-medio);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin: 4rem auto;
+            max-width: 1100px;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- RODAPÉ (FOOTER) --- */
+        footer {
+            background-color: var(--verde-escuro);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--verde-claro);
+            text-decoration: none;
+        }
+
+        /* --- RESPONSIVIDADE (CELULARES) --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { gap: 1rem; font-size: 0.9rem; }
+            header { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">Eco<span>Futuro</span> 🌿</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#acao">Agir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CAPA (HERO) -->
+    <section class="hero" id="inicio">
+        <h1>O Futuro é Sustentável</h1>
+        <p>Pequenas atitudes hoje garantem a preservação do nosso planeta para as próximas gerações. Descubra como fazer parte da mudança.</p>
+        <a href="#pilares" class="btn">Saiba Mais</a>
+    </section>
+
+    <!-- PILARES DA SUSTENTABILIDADE -->
+    <section id="pilares">
+        <h2 class="section-title">Os 3 Pilares da Sustentabilidade</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">☀️</div>
+                <h3>Energia Limpa</h3>
+                <p>A transição para fontes renováveis, como solar e eólica, é essencial para reduzirmos a emissão de gases do efeito estufa e combatermos o aquecimento global.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">♻️</div>
+                <h3>Economia Circular</h3>
+                <p>Repensar o ciclo de vida dos produtos. Reciclar, reutilizar e reduzir o consumo de descartáveis diminui a pressão sobre os recursos naturais do planeta.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌳</div>
+                <h3>Preservação Ambiental</h3>
+                <p>Proteger florestas, oceanos e a biodiversidade não é apenas sobre salvar árvores, é sobre manter o equilíbrio do ecossistema que nos mantém vivos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA PARA AÇÃO -->
+    <section class="cta" id="acao">
+        <h2>Qual será a sua marca no mundo?</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.1rem;">Comece hoje mesmo. Troque uma lâmpada, plante uma árvore, recicle seu lixo. O futuro começa nas suas mãos.</p>
+        <a href="#" class="btn" style="background-color: white; color: var(--verde-escuro);">Assine nosso Compromisso Verde</a>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2026 EcoFuturo. Feito com 💚 para o planeta.</p>
+        <p>Imagens de <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+    </footer>
+
+</body>
+</html>
